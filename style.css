@@ -359,7 +359,7 @@ output a {
   display: flex;
   flex-direction: column;
 }
-.drink h3 {
+.drink :is(h3, h2) {
   font-size: clamp(20px, 2vw, 28px);
   margin: 18px 0;
 }
@@ -770,7 +770,7 @@ dialog:not(#basket) button {
   .columns article {
     padding: 26px 22px;
   }
-  .columns h3 {
+  .columns :is(h3, h2) {
     font-size: 24px;
   }
   .choices {
@@ -785,7 +785,7 @@ dialog:not(#basket) button {
   .pic {
     grid-row: span 2;
   }
-  .drink h3 {
+  .drink :is(h3, h2) {
     margin: 0;
     align-self: end;
     font-size: 22px;
@@ -844,7 +844,7 @@ dialog:not(#basket) button {
   .choice svg {
     width: 15px;
   }
-  .drink h3 {
+  .drink :is(h3, h2) {
     font-size: 20px;
   }
   .drink {
@@ -1104,7 +1104,7 @@ nav {
   font-size: 15px;
   margin: 0 0 20px;
 }
-.drink h3 {
+.drink :is(h3, h2) {
   margin-bottom: 8px;
 }
 .soft {
@@ -1268,7 +1268,7 @@ label.mandatory > span:after {
   .drink {
     gap: 6px 13px;
   }
-  .drink h3 {
+  .drink :is(h3, h2) {
     margin: 0;
   }
   .tasting {
@@ -1350,4 +1350,27 @@ label.mandatory > span:after {
   .homeLinks {
     gap: 15px;
   }
+}
+
+h2.item-title {
+  text-align: left;
+  margin: 0;
+  font-size: 28px;
+}
+.columns .item-title {
+  margin-bottom: 0;
+}
+@media (max-width: 700px) {
+  .columns .item-title {
+    font-size: 24px;
+  }
+}
+.photo,
+#reach img {
+  height: auto;
+}
+footer small a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 15px;
 }

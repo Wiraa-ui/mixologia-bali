@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta name="robots" content="noindex,nofollow" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Minta Penawaran | Mixologia Bali</title>
+    <meta
+      name="description"
+      content="Bar catering untuk pernikahan, pesta pribadi, dan acara perusahaan di Bali. Diskusikan menu dan kebutuhan bar bersama Mixologia Bali."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <svg style="display: none" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M3 12h18m-7-7 7 7-7 7" />
+      </symbol>
+      <symbol id="cart" viewBox="0 0 24 24">
+        <path
+          d="M2 3h3l3 13h11l3-10H6M9 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0M20 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0"
+        />
+      </symbol>
+      <symbol id="wa" viewBox="0 0 24 24">
+        <path d="M4 17a10 10 0 1 1 3.3 3.4L2 22z" />
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M8 6q-3 2 0 6.5t7.5 5q2.6-.4 2.5-3l-3.4-1.6-1.5 1.6q-3-1.5-3.8-3.8l1.2-1.6L9 6z"
+        />
+      </symbol>
+    </svg>
+    <div id="home"></div>
+    <header class="wrap flex">
+      <a class="brand" href="index.html"
+        ><svg viewBox="0 0 50 56">
+          <path
+            d="M4 20h42L25 36zM25 36v14m-10 1h20M11 25h28M16 20a9 9 0 0 1 18 0M25 2v5M14 5l3 4M5 11l6 3M36 5l-3 4m12 2-6 3M25 36l-6-16m6 16 6-16"
+          /></svg
+        ><span>Mixologia<small>BALI</small></span></a
+      >
+      <nav id="nav">
+        <a href="index.html" data-en="Home">Beranda</a
+        ><a href="layanan.html" data-en="Services">Layanan</a
+        ><a href="menu.html" data-en="Drinks menu">Menu minuman</a
+        ><a href="bar-tools.html">Bar tools</a><a href="faq.html">FAQ</a
+        ><a href="kontak.html" data-en="Contact">Kontak</a>
+      </nav>
+      <div class="flex right">
+        <div class="lang">
+          <button aria-pressed="true">ID</button><b>/</b
+          ><button aria-pressed="false">EN</button>
+        </div>
+        <button class="cartIcon openCart" aria-label="Keranjang / Cart">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M2 3h3l3 13h11l3-10H6M9 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0M20 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0"
+            /></svg
+          ><span class="qty">0</span></button
+        ><button
+          class="menu"
+          aria-label="Menu"
+          aria-controls="nav"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24"><path d="M1 6h22M1 12h22M1 18h22" /></svg>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section id="plan">
+        <div class="wrap">
+          <h1 data-en="Request a quote">Minta penawaran</h1>
+          <p
+            data-en="Tell us what you’re planning. You can review your message on WhatsApp before sending it."
+          >
+            Lengkapi detail acara, lalu periksa kembali pesan Anda di WhatsApp
+            sebelum mengirimnya.
+          </p>
+          <form>
+            <label class="wide"
+              ><span data-en="Service">Layanan</span
+              ><select name="service">
+                <option>Bar catering</option>
+                <option data-en="Bartender service">Jasa bartender</option>
+                <option data-en="Help me choose">Konsultasi dulu</option>
+              </select></label
+            ><label
+              ><span data-en="Name">Nama</span
+              ><input
+                name="person"
+                autocomplete="name"
+                required
+                maxlength="70"
+                pattern=".*\S.*"
+            /></label>
+            <label
+              ><span data-en="Event type">Jenis acara</span
+              ><select name="event">
+                <option data-en="Wedding">Pernikahan</option>
+                <option data-en="Private party">Pesta pribadi</option>
+                <option data-en="Corporate event">Acara perusahaan</option>
+                <option data-en="Other">Lainnya</option>
+              </select></label
+            >
+            <label
+              ><span data-en="Event date">Tanggal acara</span
+              ><input name="date" type="date" /></label
+            ><label
+              ><span data-en="Number of guests">Jumlah tamu</span
+              ><input
+                name="guests"
+                type="number"
+                inputmode="numeric"
+                min="1"
+                required /></label
+            ><label class="wide"
+              ><span data-en="Venue or area">Lokasi atau area acara</span
+              ><input
+                name="venue"
+                required
+                maxlength="150"
+                pattern=".*\S.*" /></label
+            ><label
+              ><span data-en="Start time (optional)">Mulai (opsional)</span
+              ><input name="start" type="time" /></label
+            ><label
+              ><span data-en="End time (optional)">Selesai (opsional)</span
+              ><input name="end" type="time"
+            /></label>
+            <fieldset class="wide">
+              <legend data-en="Additional requests (optional)">
+                Kebutuhan tambahan (opsional)
+              </legend>
+              <label
+                ><input type="checkbox" /><span data-en="Mocktails"
+                  >Mocktail</span
+                ></label
+              ><label
+                ><input type="checkbox" /><span data-en="Welcome drinks"
+                  >Welcome drink</span
+                ></label
+              ><label
+                ><input type="checkbox" /><span data-en="Portable bar"
+                  >Bar portabel</span
+                ></label
+              ><label
+                ><input type="checkbox" /><span data-en="Glassware"
+                  >Gelas</span
+                ></label
+              ><label
+                ><input type="checkbox" /><span data-en="Ice"
+                  >Es batu</span
+                ></label
+              ><label
+                ><input type="checkbox" /><span data-en="Bar tools"
+                  >Alat bartender</span
+                ></label
+              >
+            </fieldset>
+            <div class="wide selected" hidden>
+              <span data-en="Your cart">Keranjang</span>
+              <div id="picks"></div>
+            </div>
+            <label class="wide"
+              ><span data-en="Special requests (optional)"
+                >Permintaan khusus (opsional)</span
+              ><textarea
+                name="notes"
+                placeholder="Misalnya, mocktail untuk 15 tamu"
+                rows="3"
+                maxlength="500"
+              ></textarea></label
+            ><button class="btn wide">
+              <svg><use href="#wa" /></svg
+              ><span data-en="Continue to WhatsApp"
+                >Lanjut ke WhatsApp</span
+              ></button
+            ><output
+              class="wide"
+              style="
+                white-space: pre-wrap;
+                overflow-wrap: anywhere;
+                min-width: 0;
+              "
+              tabindex="-1"
+            ></output>
+          </form>
+        </div>
+      </section>
+    </main>
+    <dialog id="basket" aria-labelledby="cartTitle">
+      <div class="flex">
+        <h2 id="cartTitle" data-en="Your cart">Keranjang</h2>
+        <button
+          type="button"
+          class="close"
+          aria-label="Tutup / Close"
+          autofocus
+        >
+          ×
+        </button>
+      </div>
+      <div id="items"></div>
+      <div class="total" aria-live="polite"></div>
+      <p id="hint"></p>
+      <button class="btn proceed" data-en="Continue to event details">
+        Lanjut ke detail acara</button
+      ><button class="more" data-en="Choose drinks">Pilih minuman</button>
+    </dialog>
+    <footer id="contact">
+      <div class="wrap">
+        <div class="flex">
+          <a href="index.html" class="brand">Mixologia Bali</a>
+          <div>
+            <a href="kontak.html" data-en="Contact us">Hubungi kami</a
+            ><br />Denpasar, Bali<br /><span data-en="Daily">Setiap hari</span>
+            08.00–22.00 WITA
+          </div>
+          <div>
+            <a href="https://wa.me/6281337878625">WhatsApp +62 813 3787 8625</a
+            ><br /><a href="mailto:mixologiabali@gmail.com"
+              >mixologiabali@gmail.com</a
+            >
+          </div>
+        </div>
+        <small data-en="Images are AI-generated illustrations of the services."
+          >Foto merupakan ilustrasi layanan yang dibuat dengan AI.</small
+        >
+      </div>
+    </footer>
+  </body>
+</html>

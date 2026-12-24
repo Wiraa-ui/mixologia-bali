@@ -1,77 +1,94 @@
 <!doctype html>
+
 <html lang="id">
   <head>
-    <meta name="robots" content="noindex,nofollow" />
+    <meta content="noindex,nofollow" name="robots" />
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title>Layanan | Mixologia Bali</title>
     <meta
-      name="description"
       content="Bar catering untuk pernikahan, pesta pribadi, dan acara perusahaan di Bali. Diskusikan menu dan kebutuhan bar bersama Mixologia Bali."
+      name="description"
     />
-    <link rel="stylesheet" href="style.css" />
-    <script defer src="app.js"></script>
+    <link href="style.css?v=4" rel="stylesheet" />
+    <script defer="" src="app.js?v=4"></script>
   </head>
   <body>
-    <svg style="display: none" aria-hidden="true">
-      <symbol id="arrow" viewBox="0 0 24 24">
-        <path d="M3 12h18m-7-7 7 7-7 7" />
+    <svg aria-hidden="true" style="display: none">
+      <symbol id="arrow" viewbox="0 0 24 24">
+        <path d="M3 12h18m-7-7 7 7-7 7"></path>
       </symbol>
-      <symbol id="cart" viewBox="0 0 24 24">
+      <symbol id="cart" viewbox="0 0 24 24">
         <path
           d="M2 3h3l3 13h11l3-10H6M9 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0M20 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0"
-        />
+        ></path>
       </symbol>
-      <symbol id="wa" viewBox="0 0 24 24">
-        <path d="M4 17a10 10 0 1 1 3.3 3.4L2 22z" />
+      <symbol id="wa" viewbox="0 0 24 24">
+        <path d="M4 17a10 10 0 1 1 3.3 3.4L2 22z"></path>
         <path
+          d="M8 6q-3 2 0 6.5t7.5 5q2.6-.4 2.5-3l-3.4-1.6-1.5 1.6q-3-1.5-3.8-3.8l1.2-1.6L9 6z"
           fill="currentColor"
           stroke="none"
-          d="M8 6q-3 2 0 6.5t7.5 5q2.6-.4 2.5-3l-3.4-1.6-1.5 1.6q-3-1.5-3.8-3.8l1.2-1.6L9 6z"
-        />
+        ></path>
       </symbol>
     </svg>
     <div id="home"></div>
+    <a class="skip" data-en="Skip to content" href="#content"
+      >Langsung ke isi</a
+    >
     <header class="wrap flex">
-      <a class="brand" href="index.html"
-        ><svg viewBox="0 0 50 56">
+      <a aria-label="Mixologia Bali" class="brand" href="index.html"
+        ><svg viewbox="0 0 50 56">
           <path
             d="M4 20h42L25 36zM25 36v14m-10 1h20M11 25h28M16 20a9 9 0 0 1 18 0M25 2v5M14 5l3 4M5 11l6 3M36 5l-3 4m12 2-6 3M25 36l-6-16m6 16 6-16"
-          /></svg
+          ></path></svg
         ><span>Mixologia<small>BALI</small></span></a
       >
       <nav id="nav">
-        <a href="index.html" data-en="Home">Beranda</a
-        ><a aria-current="page" href="layanan.html" data-en="Services"
+        <a data-en="Home" href="index.html">Beranda</a
+        ><a aria-current="page" data-en="Services" href="layanan.html"
           >Layanan</a
-        ><a href="menu.html" data-en="Drinks menu">Menu minuman</a
+        ><a data-en="Drinks menu" href="menu.html">Menu minuman</a
         ><a href="bar-tools.html">Bar tools</a><a href="faq.html">FAQ</a
-        ><a href="kontak.html" data-en="Contact">Kontak</a>
+        ><a data-en="Contact" href="kontak.html">Kontak</a>
       </nav>
+      <a class="quoteNav" data-en="Get a quote" href="penawaran.html"
+        >Penawaran</a
+      >
       <div class="flex right">
-        <div class="lang">
+        <div aria-label="Bahasa / Language" class="lang" role="group">
           <button aria-pressed="true">ID</button><b>/</b
           ><button aria-pressed="false">EN</button>
         </div>
-        <button class="cartIcon openCart" aria-label="Keranjang / Cart">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
+        <button aria-label="Keranjang / Cart" class="cartIcon openCart">
+          <svg aria-hidden="true" viewbox="0 0 24 24">
             <path
               d="M2 3h3l3 13h11l3-10H6M9 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0M20 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0"
-            /></svg
+            ></path></svg
           ><span class="qty">0</span></button
         ><button
-          class="menu"
-          aria-label="Menu"
           aria-controls="nav"
           aria-expanded="false"
+          aria-label="Menu"
+          class="menu"
         >
-          <svg viewBox="0 0 24 24"><path d="M1 6h22M1 12h22M1 18h22" /></svg>
+          <svg viewbox="0 0 24 24">
+            <path d="M1 6h22M1 12h22M1 18h22"></path>
+          </svg>
         </button>
       </div>
     </header>
-    <main>
-      <section id="services" class="wrap">
+    <main id="content">
+      <section class="wrap" id="services">
         <h1 data-en="Our services">Layanan kami</h1>
+        <img
+          alt="Bar portabel di taman vila"
+          class="garden"
+          height="1024"
+          loading="lazy"
+          src="garden.webp"
+          width="1536"
+        />
         <div class="columns">
           <article>
             <h3>Bar catering</h3>
@@ -82,7 +99,7 @@
               waktu, dan jumlah tamunya. Kami bantu menyusun menu dan
               memperkirakan jumlah minuman.
             </p>
-            <a href="menu.html" data-en="Choose your drinks">Pilih minuman</a>
+            <a data-en="Choose your drinks" href="menu.html">Pilih minuman</a>
           </article>
           <article>
             <h3 data-en="Bartender service">Jasa bartender</h3>
@@ -94,29 +111,57 @@
               peralatan tambahan.
             </p>
             <a
-              href="penawaran.html?layanan=bartender"
               data-en="Ask about bartenders"
+              href="penawaran.html?layanan=bartender"
               id="hire"
               >Tanya jasa bartender</a
             >
           </article>
         </div>
+        <h2 class="subheading" data-en="What should I prepare?">
+          Apa yang perlu disiapkan?
+        </h2>
+        <dl class="list">
+          <dt data-en="Venue">Lokasi</dt>
+          <dd
+            data-en="Share the venue and tell us if there is a bar, water supply and space to set up."
+          >
+            Sebutkan lokasi acara, ketersediaan meja bar, akses air, dan ruang
+            untuk menata peralatan.
+          </dd>
+          <dt data-en="Guest count">Jumlah tamu</dt>
+          <dd
+            data-en="An estimate is fine. Let us know how many guests prefer alcohol-free drinks."
+          >
+            Cukup berikan perkiraan jumlah tamu, termasuk yang memilih minuman
+            tanpa alkohol.
+          </dd>
+          <dt data-en="Service hours">Jam layanan</dt>
+          <dd
+            data-en="Tell us when guests arrive and when you would like the bar to close."
+          >
+            Cantumkan waktu kedatangan tamu dan jam terakhir penyajian minuman.
+          </dd>
+        </dl>
+        <a class="btn" data-en="Discuss your event" href="penawaran.html"
+          >Diskusikan acara</a
+        >
       </section>
     </main>
-    <dialog id="basket" aria-labelledby="cartTitle">
+    <dialog aria-labelledby="cartTitle" id="basket">
       <div class="flex">
-        <h2 id="cartTitle" data-en="Your cart">Keranjang</h2>
+        <h2 data-en="Your cart" id="cartTitle">Keranjang</h2>
         <button
-          type="button"
-          class="close"
           aria-label="Tutup / Close"
-          autofocus
+          autofocus=""
+          class="close"
+          type="button"
         >
           ×
         </button>
       </div>
       <div id="items"></div>
-      <div class="total" aria-live="polite"></div>
+      <div aria-live="polite" class="total"></div>
       <p id="hint"></p>
       <button class="btn proceed" data-en="Continue to event details">
         Lanjut ke detail acara</button
@@ -125,9 +170,16 @@
     <footer id="contact">
       <div class="wrap">
         <div class="flex">
-          <a href="index.html" class="brand">Mixologia Bali</a>
+          <a class="brand" href="index.html">Mixologia Bali</a>
+          <div class="footlinks">
+            <a data-en="Services" href="layanan.html">Layanan</a
+            ><a data-en="Drinks menu" href="menu.html">Menu minuman</a
+            ><a data-en="Request a quote" href="penawaran.html"
+              >Minta penawaran</a
+            >
+          </div>
           <div>
-            <a href="kontak.html" data-en="Contact us">Hubungi kami</a
+            <a data-en="Contact us" href="kontak.html">Hubungi kami</a
             ><br />Denpasar, Bali<br /><span data-en="Daily">Setiap hari</span>
             08.00–22.00 WITA
           </div>

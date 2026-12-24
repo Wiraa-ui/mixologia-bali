@@ -1031,3 +1031,308 @@ section h1 {
     overflow: auto;
   }
 }
+.skip {
+  position: fixed;
+  left: 12px;
+  top: -80px;
+  background: white;
+  padding: 10px;
+  z-index: 20;
+}
+.skip:focus {
+  top: 5px;
+}
+.quoteNav {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--red);
+  border: 1px solid;
+  padding: 9px 13px;
+  margin-left: auto;
+  margin-right: 20px;
+}
+nav {
+  margin-left: 4%;
+  gap: clamp(15px, 1.7vw, 29px);
+}
+.footlinks a {
+  display: block;
+}
+.feature {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  align-items: center;
+  gap: 6%;
+  border-top: 1px solid var(--line);
+}
+.feature img,
+.garden {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+.feature h2,
+.soft h2,
+.quoteGrid h2 {
+  text-align: left;
+  margin-bottom: 17px;
+}
+.feature h3 {
+  font: 700 18px DM;
+  letter-spacing: 0;
+  text-transform: none;
+  margin: 20px 0 7px;
+}
+.feature p,
+.soft p {
+  margin-bottom: 22px;
+}
+.equipment {
+  grid-template-columns: 1fr 1.25fr;
+}
+.feature + #drinks {
+  border-top: 1px solid var(--line);
+}
+.lead {
+  margin: -14px auto 34px;
+  text-align: center;
+  max-width: 580px;
+  text-wrap: pretty;
+}
+.tasting {
+  font-size: 15px;
+  margin: 0 0 20px;
+}
+.drink h3 {
+  margin-bottom: 8px;
+}
+.soft {
+  margin-top: 50px;
+  padding: 34px;
+  background: var(--paper);
+  text-align: center;
+}
+.soft h2 {
+  font-size: 30px;
+  text-align: center;
+}
+.soft p {
+  max-width: 550px;
+  margin: 0 auto 22px;
+}
+.garden {
+  height: clamp(280px, 38vw, 460px);
+  object-position: 50% 55%;
+}
+.subheading {
+  margin: 55px 0 20px;
+  font-size: 32px;
+}
+.list {
+  display: grid;
+  grid-template-columns: 1fr 2.1fr;
+  margin: 0 auto 30px;
+  max-width: 800px;
+}
+.list > * {
+  margin: 0;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.list dt {
+  font-weight: 700;
+}
+.setup {
+  border-top: 1px solid var(--line);
+}
+#needs {
+  max-width: 580px;
+  margin: 0 auto 24px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+#needs label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+#needs label:has(:checked) {
+  background: var(--paper);
+  border-color: var(--red);
+}
+#plan:has(.quoteGrid) {
+  background: var(--paper);
+}
+#plan .quoteGrid {
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: 0.85fr 1.35fr;
+  gap: 7%;
+}
+#plan .quoteGrid p {
+  text-align: left;
+  margin: 10px 0 20px;
+}
+#plan .quoteGrid input,
+#plan .quoteGrid select,
+#plan .quoteGrid textarea {
+  background: white;
+}
+#plan .note {
+  font-size: 14px;
+  margin: -16px 0 25px;
+}
+label.mandatory > span:after {
+  content: " *";
+  color: var(--red);
+}
+#plan .next.wide {
+  width: fit-content;
+  font-size: 15px;
+}
+#plan .selected button {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--red);
+}
+#plan .quoteGrid h2 {
+  font-size: clamp(38px, 4.3vw, 64px);
+}
+@media (max-width: 1160px) {
+  nav {
+    margin-left: 0;
+  }
+  .quoteNav {
+    display: none;
+  }
+}
+@media (max-width: 970px) {
+  .quoteNav {
+    display: block;
+  }
+  .feature {
+    gap: 4%;
+  }
+  .feature img {
+    min-height: 305px;
+  }
+  .feature h2 {
+    font-size: 31px;
+  }
+  #plan .quoteGrid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    max-width: 690px;
+  }
+  .footlinks {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .quoteNav {
+    display: none;
+  }
+  .welcome {
+    padding-bottom: 32px;
+  }
+  .feature {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+  .feature img {
+    min-height: 0;
+  }
+  .equipment a:has(img) {
+    order: -1;
+  }
+  .feature h2 {
+    margin-bottom: 12px;
+  }
+  .feature p {
+    margin-bottom: 16px;
+  }
+  .lead {
+    margin: 0 auto 22px;
+    text-align: left;
+    font-size: 15px;
+  }
+  .soft {
+    padding: 25px 15px;
+  }
+  .drink {
+    gap: 6px 13px;
+  }
+  .drink h3 {
+    margin: 0;
+  }
+  .tasting {
+    font-size: 13px;
+    margin: 0 0 5px;
+    line-height: 1.4;
+  }
+  .pic {
+    grid-row: span 3;
+  }
+  .list {
+    display: block;
+  }
+  .list dt {
+    padding-bottom: 4px;
+    border: 0;
+  }
+  .list dd {
+    padding-top: 0;
+  }
+  .subheading {
+    margin: 34px 0 12px;
+    font-size: 28px;
+  }
+  .garden {
+    height: auto;
+  }
+  .action .next {
+    width: 100%;
+  }
+  .footlinks {
+    display: block;
+  }
+  .footlinks a {
+    padding: 4px 0;
+  }
+  #plan .quoteGrid h2 {
+    font-size: 36px;
+  }
+  #plan .quoteGrid p {
+    font-size: 15px;
+    margin: 8px 0;
+  }
+  #plan .quoteGrid .note {
+    font-size: 14px;
+    margin-bottom: 15px;
+  }
+  #needs label {
+    padding: 11px 8px;
+    font-size: 13px;
+  }
+  #needs {
+    gap: 8px;
+  }
+  #drinks h1,
+  #drinks h2,
+  .setup h2 {
+    text-align: left;
+    margin-bottom: 12px;
+  }
+}
+.resetDraft {
+  font-size: 14px;
+  text-decoration: underline;
+  min-height: 44px;
+  text-underline-offset: 4px;
+}

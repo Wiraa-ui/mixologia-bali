@@ -58,6 +58,10 @@ function update() {
       " " +
       (en ? (total() === 1 ? "glass" : "glasses") : "gelas")
     : "";
+  $(".cartIcon").setAttribute(
+    "aria-label",
+    (en ? "Cart" : "Keranjang") + " (" + total() + ")",
+  );
   $("#hint").textContent = total()
     ? en
       ? "Prices and availability will be confirmed on WhatsApp."
@@ -143,8 +147,10 @@ $(".more").onclick = () => {
 };
 $(".proceed").onclick = () => {
   basket.close();
-  if ($("#plan")) $("input[name=person]").focus();
-  else location.href = "penawaran.html";
+  if ($("#plan")) {
+    $("#plan").scrollIntoView();
+    $("input[name=person]").focus({ preventScroll: true });
+  } else location.href = "penawaran.html";
 };
 const syncDrinks = draw;
 draw();
@@ -284,7 +290,14 @@ if ($("form")) {
     ];
     all("form > label").forEach((l) => {
       let v = l.lastElementChild.value.trim();
-      if (v) msg.push(l.firstElementChild.textContent + ": " + v);
+      if (v)
+        msg.push(
+          l.firstElementChild.textContent
+            .trim()
+            .replace(/ ?\((opsional|optional)\)/gi, "") +
+            ": " +
+            v,
+        );
     });
     const extras = all("fieldset input:checked").map(
       (el) => el.nextElementSibling.textContent,
@@ -304,4 +317,85 @@ if ($("form")) {
     $("output").replaceChildren(link);
     link.click();
   };
+}
+const draftKey = "mixologia-event-v1";
+const extrasBoxes = all("fieldset input[type=checkbox]");
+if ($("#needs")) {
+  const syncNeeds = () => {
+    const requested = all("#needs input:checked").map((el) => el.value);
+    $("#askTools").href =
+      "penawaran.html" +
+      (requested.length ? "?alat=" + requested.join(",") : "");
+  };
+  $("#needs").addEventListener("change", syncNeeds);
+  syncNeeds();
+}
+if ($("form")) {
+  const form = $("form"),
+    fields = all("form [name]");
+  function saveDraft() {
+    const data = {};
+    fields.forEach(
+      (el) =>
+        (data[el.name] = el.tagName === "SELECT" ? el.selectedIndex : el.value),
+    );
+    data.extras = extrasBoxes.filter((el) => el.checked).map((el) => el.value);
+    try {
+      sessionStorage.setItem(draftKey, JSON.stringify(data));
+    } catch {}
+  }
+  function loadDraft() {
+    try {
+      const data = JSON.parse(sessionStorage.getItem(draftKey));
+      if (data) {
+        fields.forEach((el) => {
+          if (el.tagName === "SELECT") {
+            if (el.options[data[el.name]]) el.selectedIndex = data[el.name];
+          } else if (typeof data[el.name] === "string")
+            el.value = data[el.name];
+        });
+        extrasBoxes.forEach(
+          (el) => (el.checked = data.extras?.includes(el.value)),
+        );
+      }
+    } catch {}
+  }
+  loadDraft();
+  const qs = new URLSearchParams(location.search);
+  if (qs.get("layanan") === "bartender")
+    form.elements.service.selectedIndex = 1;
+  if (qs.get("menu") === "mocktail") extrasBoxes[0].checked = true;
+  const requested = qs.get("alat")?.split(",") || [];
+  extrasBoxes.forEach((el) => {
+    if (
+      requested.includes(el.value) ||
+      (requested.includes("bar") && el.value === "5")
+    )
+      el.checked = true;
+  });
+  if (qs.has("layanan") || qs.has("menu") || qs.has("alat")) saveDraft();
+  form.addEventListener("input", saveDraft);
+  form.addEventListener("change", saveDraft);
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) loadDraft();
+  });
+  const clear = document.createElement("button");
+  clear.type = "button";
+  clear.className = "wide resetDraft";
+  clear.textContent = en ? "Clear event details" : "Hapus detail acara";
+  all(".lang button").forEach((b) =>
+    b.addEventListener(
+      "click",
+      () =>
+        (clear.textContent = en ? "Clear event details" : "Hapus detail acara"),
+    ),
+  );
+  clear.onclick = () => {
+    form.reset();
+    form.elements.service.selectedIndex = 0;
+    extrasBoxes.forEach((el) => (el.checked = false));
+    $("output").replaceChildren();
+    saveDraft();
+  };
+  form.append(clear);
 }

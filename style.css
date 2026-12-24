@@ -1336,3 +1336,18 @@ label.mandatory > span:after {
   min-height: 44px;
   text-underline-offset: 4px;
 }
+
+#event {
+  object-position: 50% 50%;
+}
+@media (max-width: 700px) {
+  .frame {
+    height: clamp(260px, 77vw, 410px);
+  }
+  #event {
+    object-position: 50% center;
+  }
+  .homeLinks {
+    gap: 15px;
+  }
+}

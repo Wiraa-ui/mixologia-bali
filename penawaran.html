@@ -1,17 +1,17 @@
 <!doctype html>
 
-<html lang="id">
+<html lang="en">
   <head>
     <meta content="noindex,nofollow" name="robots" />
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1" name="viewport" />
-    <title>Minta Penawaran | Mixologia Bali</title>
+    <title>Request a Quote | Mixologia Bali</title>
     <meta
-      content="Bar catering untuk pernikahan, pesta pribadi, dan acara perusahaan di Bali. Diskusikan menu dan kebutuhan bar bersama Mixologia Bali."
+      content="Bar catering for weddings, private parties and corporate events in Bali. Explore our cocktails, plan your bar setup and request a quote from Mixologia Bali."
       name="description"
     />
-    <link href="style.css?v=4" rel="stylesheet" />
-    <script defer="" src="app.js?v=4"></script>
+    <link href="style.css?v=5" rel="stylesheet" />
+    <script defer="" src="app.js?v=5"></script>
   </head>
   <body>
     <svg aria-hidden="true" style="display: none">
@@ -33,9 +33,7 @@
       </symbol>
     </svg>
     <div id="home"></div>
-    <a class="skip" data-en="Skip to content" href="#content"
-      >Langsung ke isi</a
-    >
+    <a class="skip" href="#content">Skip to content</a>
     <header class="wrap flex">
       <a aria-label="Mixologia Bali" class="brand" href="index.html"
         ><svg viewbox="0 0 50 56">
@@ -45,21 +43,14 @@
         ><span>Mixologia<small>BALI</small></span></a
       >
       <nav id="nav">
-        <a data-en="Home" href="index.html">Beranda</a
-        ><a data-en="Services" href="layanan.html">Layanan</a
-        ><a data-en="Drinks menu" href="menu.html">Menu minuman</a
+        <a href="index.html">Home</a><a href="layanan.html">Services</a
+        ><a href="menu.html">Drinks menu</a
         ><a href="bar-tools.html">Bar tools</a><a href="faq.html">FAQ</a
-        ><a data-en="Contact" href="kontak.html">Kontak</a>
+        ><a href="kontak.html">Contact</a>
       </nav>
-      <a class="quoteNav" data-en="Get a quote" href="penawaran.html"
-        >Penawaran</a
-      >
+      <a class="quoteNav" href="penawaran.html">Get a quote</a>
       <div class="flex right">
-        <div aria-label="Bahasa / Language" class="lang" role="group">
-          <button aria-pressed="true">ID</button><b>/</b
-          ><button aria-pressed="false">EN</button>
-        </div>
-        <button aria-label="Keranjang / Cart" class="cartIcon openCart">
+        <button aria-label="Cart" class="cartIcon openCart">
           <svg aria-hidden="true" viewbox="0 0 24 24">
             <path
               d="M2 3h3l3 13h11l3-10H6M9 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0M20 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0"
@@ -80,31 +71,27 @@
     <main id="content">
       <section id="plan">
         <div class="wrap">
-          <h1 data-en="Request a quote">Minta penawaran</h1>
+          <h1>Request a quote</h1>
           <div class="rule"></div>
-          <p
-            data-en="Tell us what you’re planning. You can review your message on WhatsApp before sending it."
-          >
-            Lengkapi detail acara, lalu periksa kembali pesan Anda di WhatsApp
-            sebelum mengirimnya.
+          <p>
+            Tell us what you’re planning. You can review your message on
+            WhatsApp before sending it.
           </p>
-          <p class="note" data-en="* Required. You can confirm the date later.">
-            * Wajib diisi. Tanggal boleh menyusul.
-          </p>
+          <p class="note">* Required. You can confirm the date later.</p>
           <form>
             <div class="wide selected" hidden="">
-              <span data-en="Your cart">Keranjang</span>
+              <span>Your cart</span>
               <div id="picks"></div>
             </div>
             <label class="wide"
-              ><span data-en="Service">Layanan</span
+              ><span>Service</span
               ><select name="service">
                 <option>Bar catering</option>
-                <option data-en="Bartender service">Jasa bartender</option>
-                <option data-en="Help me choose">Konsultasi dulu</option>
+                <option>Bartender service</option>
+                <option>Help me choose</option>
               </select></label
             ><label class="mandatory"
-              ><span data-en="Name">Nama</span
+              ><span>Name</span
               ><input
                 autocomplete="name"
                 maxlength="70"
@@ -113,19 +100,19 @@
                 required=""
             /></label>
             <label
-              ><span data-en="Event type">Jenis acara</span
+              ><span>Event type</span
               ><select name="event">
-                <option data-en="Wedding">Pernikahan</option>
-                <option data-en="Private party">Pesta pribadi</option>
-                <option data-en="Corporate event">Acara perusahaan</option>
-                <option data-en="Other">Lainnya</option>
+                <option>Wedding</option>
+                <option>Private party</option>
+                <option>Corporate event</option>
+                <option>Other</option>
               </select></label
             >
             <label
-              ><span data-en="Date (optional)">Tanggal (opsional)</span
+              ><span>Date (optional)</span
               ><input name="date" type="date" /></label
             ><label class="mandatory"
-              ><span data-en="Number of guests">Jumlah tamu</span
+              ><span>Number of guests</span
               ><input
                 inputmode="numeric"
                 min="1"
@@ -133,75 +120,58 @@
                 required=""
                 type="number" /></label
             ><label class="wide mandatory"
-              ><span data-en="Venue or area">Lokasi atau area acara</span
+              ><span>Venue or area</span
               ><input
                 maxlength="150"
                 name="venue"
                 pattern=".*\S.*"
                 required="" /></label
             ><label
-              ><span data-en="Start time (optional)">Mulai (opsional)</span
+              ><span>Start time (optional)</span
               ><input name="start" type="time" /></label
             ><label
-              ><span data-en="End time (optional)">Selesai (opsional)</span
-              ><input name="end" type="time"
+              ><span>End time (optional)</span><input name="end" type="time"
             /></label>
             <fieldset class="wide">
-              <legend data-en="Additional requests (optional)">
-                Kebutuhan tambahan (opsional)
-              </legend>
+              <legend>Additional requests (optional)</legend>
               <label
                 ><input autocomplete="off" type="checkbox" value="0" /><span
-                  data-en="Mocktails"
-                  >Mocktail</span
+                  >Mocktails</span
                 ></label
               ><label
                 ><input autocomplete="off" type="checkbox" value="1" /><span
-                  data-en="Welcome drinks"
-                  >Welcome drink</span
+                  >Welcome drinks</span
                 ></label
               ><label
                 ><input autocomplete="off" type="checkbox" value="2" /><span
-                  data-en="Portable bar"
-                  >Bar portabel</span
+                  >Portable bar</span
                 ></label
               ><label
                 ><input autocomplete="off" type="checkbox" value="3" /><span
-                  data-en="Glassware"
-                  >Gelas</span
+                  >Glassware</span
                 ></label
               ><label
                 ><input autocomplete="off" type="checkbox" value="4" /><span
-                  data-en="Ice"
-                  >Es batu</span
+                  >Ice</span
                 ></label
               ><label
                 ><input autocomplete="off" type="checkbox" value="5" /><span
-                  data-en="Bar tools"
-                  >Alat bartender</span
+                  >Bar tools</span
                 ></label
               >
             </fieldset>
-            <a
-              class="next wide"
-              data-en="Choose or edit drinks"
-              href="menu.html"
-              >Pilih atau ubah minuman</a
-            >
+            <a class="next wide" href="menu.html">Choose or edit drinks</a>
             <label class="wide"
-              ><span data-en="Special requests (optional)"
-                >Permintaan khusus (opsional)</span
+              ><span>Special requests (optional)</span
               ><textarea
                 maxlength="500"
                 name="notes"
-                placeholder="Misalnya, mocktail untuk 15 tamu"
+                placeholder="For example, mocktails for 15 guests"
                 rows="3"
               ></textarea></label
             ><button class="btn wide">
               <svg><use href="#wa"></use></svg
-              ><span data-en="Continue to WhatsApp"
-                >Lanjut ke WhatsApp</span
-              ></button
+              ><span>Continue to WhatsApp</span></button
             ><output
               class="wide"
               style="
@@ -217,38 +187,31 @@
     </main>
     <dialog aria-labelledby="cartTitle" id="basket">
       <div class="flex">
-        <h2 data-en="Your cart" id="cartTitle">Keranjang</h2>
-        <button
-          aria-label="Tutup / Close"
-          autofocus=""
-          class="close"
-          type="button"
-        >
+        <h2 id="cartTitle">Your cart</h2>
+        <button aria-label="Close" autofocus="" class="close" type="button">
           ×
         </button>
       </div>
       <div id="items"></div>
       <div aria-live="polite" class="total"></div>
       <p id="hint"></p>
-      <button class="btn proceed" data-en="Continue to event details">
-        Lanjut ke detail acara</button
-      ><button class="more" data-en="Choose drinks">Pilih minuman</button>
+      <button class="btn proceed">Continue to event details</button
+      ><button class="more">Choose drinks</button>
     </dialog>
     <footer id="contact">
       <div class="wrap">
         <div class="flex">
           <a class="brand" href="index.html">Mixologia Bali</a>
           <div class="footlinks">
-            <a data-en="Services" href="layanan.html">Layanan</a
-            ><a data-en="Drinks menu" href="menu.html">Menu minuman</a
-            ><a data-en="Request a quote" href="penawaran.html"
-              >Minta penawaran</a
-            >
+            <a href="layanan.html">Services</a
+            ><a href="menu.html">Drinks menu</a
+            ><a href="penawaran.html">Request a quote</a>
           </div>
           <div>
-            <a data-en="Contact us" href="kontak.html">Hubungi kami</a
-            ><br />Denpasar, Bali<br /><span data-en="Daily">Setiap hari</span>
-            08.00–22.00 WITA
+            <a href="kontak.html">Contact us</a><br />Denpasar, Bali<br /><span
+              >Daily</span
+            >
+            8 am – 10 pm (Bali time)
           </div>
           <div>
             <a href="https://wa.me/6281337878625">WhatsApp +62 813 3787 8625</a
@@ -257,9 +220,7 @@
             >
           </div>
         </div>
-        <small data-en="Images are AI-generated illustrations of the services."
-          >Foto merupakan ilustrasi layanan yang dibuat dengan AI.</small
-        >
+        <small>Images are AI-generated illustrations of the services.</small>
       </div>
     </footer>
   </body>

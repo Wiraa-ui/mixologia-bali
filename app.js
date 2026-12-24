@@ -1,7 +1,6 @@
 const $ = (q) => document.querySelector(q),
   all = (q) => [...document.querySelectorAll(q)];
-let slide = 0,
-  en = false;
+let slide = 0;
 const pics = all(".frame img");
 const choices = all(".choice");
 const basket = $("#basket"),
@@ -25,7 +24,7 @@ const picked = () =>
             " × " +
             counts[i] +
             " " +
-            (en ? (counts[i] === 1 ? "glass" : "glasses") : "gelas"),
+            (counts[i] === 1 ? "glass" : "glasses"),
         ]
       : [],
   );
@@ -47,28 +46,18 @@ function update() {
     if (total()) {
       const edit = document.createElement("button");
       edit.type = "button";
-      edit.textContent = picked().join(" · ") + (en ? " — Edit" : " — Ubah");
+      edit.textContent = picked().join(" · ") + " — Edit";
       edit.onclick = openCart;
       $("#picks").append(edit);
     }
   }
   $(".total").textContent = total()
-    ? "Total " +
-      total() +
-      " " +
-      (en ? (total() === 1 ? "glass" : "glasses") : "gelas")
+    ? "Total " + total() + " " + (total() === 1 ? "glass" : "glasses")
     : "";
-  $(".cartIcon").setAttribute(
-    "aria-label",
-    (en ? "Cart" : "Keranjang") + " (" + total() + ")",
-  );
+  $(".cartIcon").setAttribute("aria-label", "Cart" + " (" + total() + ")");
   $("#hint").textContent = total()
-    ? en
-      ? "Prices and availability will be confirmed on WhatsApp."
-      : "Harga dan ketersediaan dikonfirmasi melalui WhatsApp."
-    : en
-      ? "Your cart is empty. Choose a drink to get started."
-      : "Keranjang masih kosong. Pilih minuman untuk mulai.";
+    ? "We’ll confirm pricing and availability on WhatsApp."
+    : "Your cart is empty. Choose a drink to get started.";
   $(".proceed").hidden = !total();
   $("output")?.replaceChildren();
 }
@@ -85,12 +74,9 @@ function draw() {
     row.querySelector("h3").textContent = name;
     const field = row.querySelector("input"),
       [minus, plus, remove] = row.querySelectorAll("button");
-    field.setAttribute(
-      "aria-label",
-      (en ? "Glasses of " : "Jumlah gelas ") + name,
-    );
-    minus.setAttribute("aria-label", (en ? "Decrease " : "Kurangi ") + name);
-    plus.setAttribute("aria-label", (en ? "Increase " : "Tambah ") + name);
+    field.setAttribute("aria-label", "Glasses of " + name);
+    minus.setAttribute("aria-label", "Decrease " + name);
+    plus.setAttribute("aria-label", "Increase " + name);
     function set(n) {
       counts[i] = Math.max(1, Math.min(9999, Math.round(n) || 1));
       field.value = counts[i];
@@ -104,7 +90,7 @@ function draw() {
     field.onkeydown = (e) => {
       if (e.key === "Enter") field.blur();
     };
-    remove.textContent = en ? "Remove" : "Hapus";
+    remove.textContent = "Remove";
     remove.onclick = () => {
       counts[i] = 0;
       draw();
@@ -152,7 +138,7 @@ $(".proceed").onclick = () => {
     $("input[name=person]").focus({ preventScroll: true });
   } else location.href = "penawaran.html";
 };
-const syncDrinks = draw;
+
 draw();
 if ($(".zoom")) {
   const dialog = $("dialog");
@@ -219,40 +205,6 @@ $(".menu").addEventListener("click", () => {
 document.addEventListener("focusin", (e) => {
   if (!e.target.closest("header")) menu(false);
 });
-all("[data-en]").forEach((el) => (el.dataset.id = el.textContent));
-all(".lang button").forEach(
-  (b, i) =>
-    (b.onclick = () => {
-      en = !!i;
-      try {
-        localStorage.setItem("mixologia-lang", en ? "en" : "id");
-      } catch {}
-      document.documentElement.lang = en ? "en" : "id";
-      all("[data-en]").forEach(
-        (el) => (el.textContent = el.dataset[en ? "en" : "id"]),
-      );
-      all(".lang button").forEach((el) =>
-        el.setAttribute("aria-pressed", el === b),
-      );
-      if ($("textarea"))
-        $("textarea").placeholder = en
-          ? "For example, mocktails for 15 guests"
-          : "Misalnya, mocktail untuk 15 tamu";
-      if ($(".zoom img"))
-        $(".zoom img").alt = en
-          ? "Bartending tools on a wooden bar"
-          : "Perlengkapan bartender di meja bar";
-      if ($("#event"))
-        $("#event").alt = en
-          ? "Bartender at a garden reception"
-          : "Bartender di pesta kebun";
-      syncDrinks();
-      $(".menu").setAttribute(
-        "aria-label",
-        en ? "Navigation menu" : "Menu navigasi",
-      );
-    }),
-);
 function restore() {
   try {
     let values = JSON.parse(localStorage.getItem(key));
@@ -262,9 +214,7 @@ function restore() {
       values.every((n) => Number.isInteger(n) && n >= 0 && n <= 9999)
     )
       counts = values;
-    all(".lang button")[
-      localStorage.getItem("mixologia-lang") === "en" ? 1 : 0
-    ].click();
+    draw();
   } catch {
     draw();
   }
@@ -283,18 +233,14 @@ if ($("form")) {
     .slice(0, 10);
   $("form").onsubmit = (e) => {
     e.preventDefault();
-    const msg = [
-      en
-        ? "Hi Mixologia Bali, could I get a quote?"
-        : "Halo Mixologia Bali, boleh minta penawaran untuk acara saya?",
-    ];
+    const msg = ["Hi Mixologia Bali, could I get a quote for my event?"];
     all("form > label").forEach((l) => {
       let v = l.lastElementChild.value.trim();
       if (v)
         msg.push(
           l.firstElementChild.textContent
             .trim()
-            .replace(/ ?\((opsional|optional)\)/gi, "") +
+            .replace(/ ?\(optional\)/gi, "") +
             ": " +
             v,
         );
@@ -302,16 +248,12 @@ if ($("form")) {
     const extras = all("fieldset input:checked").map(
       (el) => el.nextElementSibling.textContent,
     );
-    if (extras.length)
-      msg.push((en ? "Extras: " : "Tambahan: ") + extras.join(", "));
-    if (picked().length)
-      msg.push(
-        (en ? "Drinks: " : "Minuman: ") + "\n• " + picked().join("\n• "),
-      );
+    if (extras.length) msg.push("Extras: " + extras.join(", "));
+    if (picked().length) msg.push("Drinks: " + "\n• " + picked().join("\n• "));
     const link = document.createElement("a");
     link.href =
       "https://wa.me/6281337878625?text=" + encodeURIComponent(msg.join("\n"));
-    link.textContent = en ? "Open WhatsApp again ↗" : "Buka kembali WhatsApp ↗";
+    link.textContent = "Open WhatsApp again ↗";
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     $("output").replaceChildren(link);
@@ -382,14 +324,7 @@ if ($("form")) {
   const clear = document.createElement("button");
   clear.type = "button";
   clear.className = "wide resetDraft";
-  clear.textContent = en ? "Clear event details" : "Hapus detail acara";
-  all(".lang button").forEach((b) =>
-    b.addEventListener(
-      "click",
-      () =>
-        (clear.textContent = en ? "Clear event details" : "Hapus detail acara"),
-    ),
-  );
+  clear.textContent = "Clear event details";
   clear.onclick = () => {
     form.reset();
     form.elements.service.selectedIndex = 0;

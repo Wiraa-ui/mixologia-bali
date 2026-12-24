@@ -4,17 +4,48 @@ let slide = 0;
 const pics = all(".frame img");
 const choices = all(".choice");
 const basket = $("#basket"),
-  names = ["Pandan Paradise", "The Bali Mule", "Spicy Mango Margarita"],
+  names = [
+    "Pandan Paradise",
+    "The Bali Mule",
+    "Spicy Mango Margarita",
+    "Mojito",
+    "Margarita",
+    "Daiquiri",
+    "Negroni",
+    "Espresso Martini",
+    "Aperol Spritz",
+    "Gin & Tonic",
+    "Whisky Highball",
+    "Piña Colada",
+    "Virgin Mojito",
+    "Passion Fruit Fizz",
+    "Watermelon Cooler",
+    "Pineapple Ginger Punch",
+    "Cucumber Lime Soda",
+    "Mango Iced Tea",
+    "Virgin Colada",
+    "Rosella Lemonade",
+    "Sparkling Wine",
+    "White Wine",
+    "Rosé",
+    "Red Wine",
+    "Lager",
+    "Fresh Lime Soda",
+    "Lemon Iced Tea",
+    "Pineapple Juice",
+    "Sparkling Water",
+    "Still Water",
+  ],
   key = "mixologia-cart-v1";
 let counts = names.map(() => 0);
 try {
   const data = JSON.parse(localStorage.getItem(key));
   if (
     Array.isArray(data) &&
-    data.length === names.length &&
+    data.length <= names.length &&
     data.every((n) => Number.isInteger(n) && n >= 0 && n <= 9999)
   )
-    counts = data;
+    counts = names.map((_, i) => data[i] || 0);
 } catch {}
 const picked = () =>
   names.flatMap((name, i) =>
@@ -71,6 +102,10 @@ function draw() {
       '<div class="thumb pos' +
       i +
       '"></div><h3></h3><div class="flex"><div class="step flex"><button>−</button><input type="number" min="1" max="9999" inputmode="numeric"><button>+</button></div><button class="remove"></button></div>';
+    if (i >= 3) {
+      row.querySelector(".thumb").remove();
+      row.classList.add("plainRow");
+    }
     row.querySelector("h3").textContent = name;
     const field = row.querySelector("input"),
       [minus, plus, remove] = row.querySelectorAll("button");
@@ -128,7 +163,7 @@ all(".openCart").forEach((b) => (b.onclick = openCart));
 $(".close").onclick = () => basket.close();
 $(".more").onclick = () => {
   basket.close();
-  if (!choices.length) location.href = "menu.html";
+  if (!$(".shelf")) location.href = "menu.html";
   else $("#drinks").scrollIntoView();
 };
 $(".proceed").onclick = () => {
@@ -233,7 +268,9 @@ if ($("form")) {
     .slice(0, 10);
   $("form").onsubmit = (e) => {
     e.preventDefault();
-    const msg = ["Hi Mixologia Bali, could I get a quote for my event?"];
+    const msg = [
+      "Hi Mixologia Bali! Are you available for this event? Could you send me a quote?",
+    ];
     all("form > label").forEach((l) => {
       let v = l.lastElementChild.value.trim();
       if (v)
@@ -333,4 +370,60 @@ if ($("form")) {
     saveDraft();
   };
   form.append(clear);
+}
+
+if ($(".browse")) {
+  const filters = all(".filters button"),
+    search = $(".browse input"),
+    clear = $(".clearSearch");
+  let current = 0;
+  const norm = (s) =>
+    s
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .trim();
+  function filter() {
+    let count = 0;
+    filters.forEach((b, i) => b.setAttribute("aria-pressed", i === current));
+    all(".collection").forEach((sec, i) => {
+      let visible = 0;
+      sec.querySelectorAll("article").forEach((a) => {
+        const txt = norm(
+          [
+            a.querySelector("h3").textContent,
+            a.querySelector("p").textContent,
+            sec.querySelector("h2").textContent,
+          ].join(" "),
+        );
+        a.hidden =
+          !!(current && current !== i + 1) ||
+          !norm(search.value)
+            .split(/\s+/)
+            .every((w) => txt.includes(w));
+        if (!a.hidden) visible++;
+      });
+      sec.hidden = !visible;
+      count += visible;
+    });
+    $("#results").textContent = count
+      ? count + (count === 1 ? " drink" : " drinks")
+      : "No matches. Try a different name or ingredient.";
+    clear.hidden = !!count;
+  }
+  filters.forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        current = i;
+        filter();
+      }),
+  );
+  search.oninput = filter;
+  clear.onclick = () => {
+    current = 0;
+    search.value = "";
+    filter();
+    search.focus();
+  };
+  filter();
 }

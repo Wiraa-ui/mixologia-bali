@@ -7,11 +7,11 @@
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title>Cocktail &amp; Mocktail Menu for Bali Events | Mixologia Bali</title>
     <meta
-      content="Explore Pandan Paradise, The Bali Mule and Spicy Mango Margarita. Choose quantities for your event and ask Mixologia Bali about alcohol-free options."
+      content="Browse the Mixologia Bali drinks menu for weddings and villa parties. Pick cocktails, mocktails, wine or soft drinks and ask for a quote on WhatsApp."
       name="description"
     />
-    <link href="style.css?v=6" rel="stylesheet" />
-    <script defer="" src="app.js?v=5"></script>
+    <link href="style.css?v=8" rel="stylesheet" />
+    <script defer="" src="app.js?v=8"></script>
     <link
       href="https://wiraa-ui.github.io/mixologia-bali/menu.html"
       rel="canonical"
@@ -32,7 +32,7 @@
       property="og:title"
     />
     <meta
-      content="Explore Pandan Paradise, The Bali Mule and Spicy Mango Margarita. Choose quantities for your event and ask Mixologia Bali about alcohol-free options."
+      content="Browse the Mixologia Bali drinks menu for weddings and villa parties. Pick cocktails, mocktails, wine or soft drinks and ask for a quote on WhatsApp."
       property="og:description"
     />
     <meta
@@ -55,7 +55,7 @@
       name="twitter:title"
     />
     <meta
-      content="Explore Pandan Paradise, The Bali Mule and Spicy Mango Margarita. Choose quantities for your event and ask Mixologia Bali about alcohol-free options."
+      content="Browse the Mixologia Bali drinks menu for weddings and villa parties. Pick cocktails, mocktails, wine or soft drinks and ask for a quote on WhatsApp."
       name="twitter:description"
     />
     <script type="application/ld+json">
@@ -90,7 +90,7 @@
             "@id": "https://wiraa-ui.github.io/mixologia-bali/menu.html#page",
             "url": "https://wiraa-ui.github.io/mixologia-bali/menu.html",
             "name": "Cocktail & Mocktail Menu for Bali Events | Mixologia Bali",
-            "description": "Explore Pandan Paradise, The Bali Mule and Spicy Mango Margarita. Choose quantities for your event and ask Mixologia Bali about alcohol-free options.",
+            "description": "Browse the Mixologia Bali drinks menu for weddings and villa parties. Pick cocktails, mocktails, wine or soft drinks and ask for a quote on WhatsApp.",
             "inLanguage": "en",
             "isPartOf": {
               "@id": "https://wiraa-ui.github.io/mixologia-bali/#website"
@@ -108,7 +108,7 @@
                 {
                   "@type": "ListItem",
                   "position": 2,
-                  "name": "Signature cocktails",
+                  "name": "Drinks menu",
                   "item": "https://wiraa-ui.github.io/mixologia-bali/menu.html"
                 }
               ]
@@ -175,91 +175,815 @@
     </header>
     <main id="content">
       <section class="wrap" id="drinks">
-        <h1>Signature cocktails</h1>
+        <h1>Drinks menu</h1>
         <p class="lead">
-          Choose your drinks and set the number of glasses. We’ll prepare a
-          quote based on your selection and event details.
+          Choose a few drinks and enter roughly how many glasses you’d like.
+          We’ll check availability and prices for your date on WhatsApp.
         </p>
-        <div class="choices">
-          <article class="drink">
-            <div aria-label="Pandan Paradise" class="pic pos0" role="img"></div>
-            <h2 class="item-title">Pandan Paradise</h2>
-            <p class="tasting">Fragrant pandan, smooth and sweet</p>
-            <div class="buy">
-              <button class="choice" data-name="Pandan Paradise">
-                <svg><use href="#cart"></use></svg><span>Add to cart</span>
-              </button>
-              <div class="step flex" hidden="">
-                <button aria-label="Decrease Pandan Paradise">−</button
-                ><input
-                  aria-label="Quantity Pandan Paradise"
-                  inputmode="numeric"
-                  max="9999"
-                  min="0"
-                  type="number"
-                /><button aria-label="Increase Pandan Paradise">+</button>
-              </div>
-            </div>
-          </article>
-          <article class="drink">
-            <div aria-label="The Bali Mule" class="pic pos1" role="img"></div>
-            <h2 class="item-title">The Bali Mule</h2>
-            <p class="tasting">Bright lime and warming ginger</p>
-            <div class="buy">
-              <button class="choice" data-name="The Bali Mule">
-                <svg><use href="#cart"></use></svg><span>Add to cart</span>
-              </button>
-              <div class="step flex" hidden="">
-                <button aria-label="Decrease The Bali Mule">−</button
-                ><input
-                  aria-label="Quantity The Bali Mule"
-                  inputmode="numeric"
-                  max="9999"
-                  min="0"
-                  type="number"
-                /><button aria-label="Increase The Bali Mule">+</button>
-              </div>
-            </div>
-          </article>
-          <article class="drink">
-            <div
-              aria-label="Spicy Mango Margarita"
-              class="pic pos2"
-              role="img"
-            ></div>
-            <h2 class="item-title">Spicy Mango Margarita</h2>
-            <p class="tasting">Ripe mango with a hint of heat</p>
-            <div class="buy">
-              <button class="choice" data-name="Spicy Mango Margarita">
-                <svg><use href="#cart"></use></svg><span>Add to cart</span>
-              </button>
-              <div class="step flex" hidden="">
-                <button aria-label="Decrease Spicy Mango Margarita">−</button
-                ><input
-                  aria-label="Quantity Spicy Mango Margarita"
-                  inputmode="numeric"
-                  max="9999"
-                  min="0"
-                  type="number"
-                /><button aria-label="Increase Spicy Mango Margarita">+</button>
-              </div>
-            </div>
-          </article>
+        <div class="browse">
+          <div aria-label="Drink categories" class="filters" role="group">
+            <button aria-pressed="true">All drinks</button
+            ><button aria-pressed="false">Signatures</button
+            ><button aria-pressed="false">Classics</button
+            ><button aria-pressed="false">Mocktails</button
+            ><button aria-pressed="false">Wine &amp; beer</button
+            ><button aria-pressed="false">Soft drinks</button>
+          </div>
+          <input
+            aria-label="Search drinks and ingredients"
+            placeholder="Search drinks or ingredients"
+            type="search"
+          />
         </div>
+        <p id="results" role="status">30 drinks</p>
+        <div class="shelf">
+          <section class="collection">
+            <h2>Signatures</h2>
+            <div class="choices">
+              <article class="drink">
+                <div
+                  aria-label="Pandan Paradise"
+                  class="pic pos0"
+                  role="img"
+                ></div>
+                <h3 class="item-title">Pandan Paradise</h3>
+                <p class="tasting">Sweet pandan with a soft vanilla note.</p>
+                <div class="buy">
+                  <button class="choice" data-name="Pandan Paradise">
+                    <svg><use href="#cart"></use></svg><span>Add to cart</span>
+                  </button>
+                  <div class="step flex" hidden="">
+                    <button aria-label="Decrease Pandan Paradise">−</button
+                    ><input
+                      aria-label="Quantity Pandan Paradise"
+                      inputmode="numeric"
+                      max="9999"
+                      min="0"
+                      type="number"
+                    /><button aria-label="Increase Pandan Paradise">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="drink">
+                <div
+                  aria-label="The Bali Mule"
+                  class="pic pos1"
+                  role="img"
+                ></div>
+                <h3 class="item-title">The Bali Mule</h3>
+                <p class="tasting">A squeeze of lime and a kick of ginger.</p>
+                <div class="buy">
+                  <button class="choice" data-name="The Bali Mule">
+                    <svg><use href="#cart"></use></svg><span>Add to cart</span>
+                  </button>
+                  <div class="step flex" hidden="">
+                    <button aria-label="Decrease The Bali Mule">−</button
+                    ><input
+                      aria-label="Quantity The Bali Mule"
+                      inputmode="numeric"
+                      max="9999"
+                      min="0"
+                      type="number"
+                    /><button aria-label="Increase The Bali Mule">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="drink">
+                <div
+                  aria-label="Spicy Mango Margarita"
+                  class="pic pos2"
+                  role="img"
+                ></div>
+                <h3 class="item-title">Spicy Mango Margarita</h3>
+                <p class="tasting">
+                  Ripe mango up front, a little chilli at the end.
+                </p>
+                <div class="buy">
+                  <button class="choice" data-name="Spicy Mango Margarita">
+                    <svg><use href="#cart"></use></svg><span>Add to cart</span>
+                  </button>
+                  <div class="step flex" hidden="">
+                    <button aria-label="Decrease Spicy Mango Margarita">
+                      −</button
+                    ><input
+                      aria-label="Quantity Spicy Mango Margarita"
+                      inputmode="numeric"
+                      max="9999"
+                      min="0"
+                      type="number"
+                    /><button aria-label="Increase Spicy Mango Margarita">
+                      +
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+          <section class="collection">
+            <h2>Classics</h2>
+            <span class="request">On request</span>
+            <div class="rows">
+              <article class="listing">
+                <h3 class="item-title">Mojito</h3>
+                <p class="tasting">
+                  White rum, lime and mint over crushed ice.
+                </p>
+                <div class="buy">
+                  <button
+                    aria-label="Add Mojito to cart"
+                    class="choice"
+                    data-name="Mojito"
+                  >
+                    <svg><use href="#cart"></use></svg><span>Add</span>
+                  </button>
+                  <div class="step flex" hidden="">
+                    <button aria-label="Decrease Mojito">−</button
+                    ><input
+                      aria-label="Quantity Mojito"
+                      inputmode="numeric"
+                      max="9999"
+                      min="0"
+                      type="number"
+                    /><button aria-label="Increase Mojito">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="listing">
+                <h3 class="item-title">Margarita</h3>
+                <p class="tasting">
+                  Tequila and fresh lime with orange liqueur. Salt on the rim if
+                  you like.
+                </p>
+                <div class="buy">
+                  <button
+                    aria-label="Add Margarita to cart"
+                    class="choice"
+                    data-name="Margarita"
+                  >
+                    <svg><use href="#cart"></use></svg><span>Add</span>
+                  </button>
+                  <div class="step flex" hidden="">
+                    <button aria-label="Decrease Margarita">−</button
+                    ><input
+                      aria-label="Quantity Margarita"
+                      inputmode="numeric"
+                      max="9999"
+                      min="0"
+                      type="number"
+                    /><button aria-label="Increase Margarita">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="listing">
+                <h3 class="item-title">Daiquiri</h3>
+                <p class="tasting">
+                  Just rum, lime and sugar, shaken and served straight up.
+                </p>
+                <div class="buy">
+                  <button
+                    aria-label="Add Daiquiri to cart"
+                    class="choice"
+                    data-name="Daiquiri"
+                  >
+                    <svg><use href="#cart"></use></svg><span>Add</span>
+                  </button>
+                  <div class="step flex" hidden="">
+                    <button aria-label="Decrease Daiquiri">−</button
+                    ><input
+                      aria-label="Quantity Daiquiri"
+                      inputmode="numeric"
+                      max="9999"
+                      min="0"
+                      type="number"
+                    /><button aria-label="Increase Daiquiri">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="listing">
+                <h3 class="item-title">Negroni</h3>
+                <p class="tasting">
+                  Gin, bitter aperitif and sweet vermouth with an orange twist.
+                </p>
+                <div class="buy">
+                  <button
+                    aria-label="Add Negroni to cart"
+                    class="choice"
+                    data-name="Negroni"
+                  >
+                    <svg><use href="#cart"></use></svg><span>Add</span>
+                  </button>
+                  <div class="step flex" hidden="">
+                    <button aria-label="Decrease Negroni">−</button
+                    ><input
+                      aria-label="Quantity Negroni"
+                      inputmode="numeric"
+                      max="9999"
+                      min="0"
+                      type="number"
+                    /><button aria-label="Increase Negroni">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="listing">
+                <h3 class="item-title">Espresso Martini</h3>
+                <p class="tasting">
+                  A shot of espresso shaken with vodka and coffee liqueur.
+                </p>
+                <div class="buy">
+                  <button
+                    aria-label="Add Espresso Martini to cart"
+                    class="choice"
+                    data-name="Espresso Martini"
+                  >
+                    <svg><use href="#cart"></use></svg><span>Add</span>
+                  </button>
+                  <div class="step flex" hidden="">
+                    <button aria-label="Decrease Espresso Martini">−</button
+                    ><input
+                      aria-label="Quantity Espresso Martini"
+                      inputmode="numeric"
+                      max="9999"
+                      min="0"
+                      type="number"
+                    /><button aria-label="Increase Espresso Martini">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="listing">
+                <h3 class="item-title">Aperol Spritz</h3>
+                <p class="tasting">
+                  Prosecco, Aperol and a splash of soda over ice.
+                </p>
+                <div class="buy">
+                  <button
+                    aria-label="Add Aperol Spritz to cart"
+                    class="choice"
+                    data-name="Aperol Spritz"
+                  >
+                    <svg><use href="#cart"></use></svg><span>Add</span>
+                  </button>
+                  <div class="step flex" hidden="">
+                    <button aria-label="Decrease Aperol Spritz">−</button
+                    ><input
+                      aria-label="Quantity Aperol Spritz"
+                      inputmode="numeric"
+                      max="9999"
+                      min="0"
+                      type="number"
+                    /><button aria-label="Increase Aperol Spritz">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="listing">
+                <h3 class="item-title">Gin &amp; Tonic</h3>
+                <p class="tasting">Gin and cold tonic with a wedge of lime.</p>
+                <div class="buy">
+                  <button
+                    aria-label="Add Gin &amp; Tonic to cart"
+                    class="choice"
+                    data-name="Gin &amp; Tonic"
+                  >
+                    <svg><use href="#cart"></use></svg><span>Add</span>
+                  </button>
+                  <div class="step flex" hidden="">
+                    <button aria-label="Decrease Gin &amp; Tonic">−</button
+                    ><input
+                      aria-label="Quantity Gin &amp; Tonic"
+                      inputmode="numeric"
+                      max="9999"
+                      min="0"
+                      type="number"
+                    /><button aria-label="Increase Gin &amp; Tonic">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="listing">
+                <h3 class="item-title">Whisky Highball</h3>
+                <p class="tasting">
+                  Whisky topped up with soda in a tall glass.
+                </p>
+                <div class="buy">
+                  <button
+                    aria-label="Add Whisky Highball to cart"
+                    class="choice"
+                    data-name="Whisky Highball"
+                  >
+                    <svg><use href="#cart"></use></svg><span>Add</span>
+                  </button>
+                  <div class="step flex" hidden="">
+                    <button aria-label="Decrease Whisky Highball">−</button
+                    ><input
+                      aria-label="Quantity Whisky Highball"
+                      inputmode="numeric"
+                      max="9999"
+                      min="0"
+                      type="number"
+                    /><button aria-label="Increase Whisky Highball">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="listing">
+                <h3 class="item-title">Piña Colada</h3>
+                <p class="tasting">
+                  Pineapple and coconut blended with rum and ice.
+                </p>
+                <div class="buy">
+                  <button
+                    aria-label="Add Piña Colada to cart"
+                    class="choice"
+                    data-name="Piña Colada"
+                  >
+                    <svg><use href="#cart"></use></svg><span>Add</span>
+                  </button>
+                  <div class="step flex" hidden="">
+                    <button aria-label="Decrease Piña Colada">−</button
+                    ><input
+                      aria-label="Quantity Piña Colada"
+                      inputmode="numeric"
+                      max="9999"
+                      min="0"
+                      type="number"
+                    /><button aria-label="Increase Piña Colada">+</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+          <section class="collection">
+            <h2>Mocktails</h2>
+            <span class="request">On request</span>
+            <div class="rows">
+              <article class="listing">
+                <h3 class="item-title">Virgin Mojito</h3>
+                <p class="tasting">
+                  Mint and lime with soda and a spoonful of sugar.
+                </p>
+                <div class="buy">
+                  <button
+                    aria-label="Add Virgin Mojito to cart"
+                    class="choice"
+                    data-name="Virgin Mojito"
+                  >
+                    <svg><use href="#cart"></use></svg><span>Add</span>
+                  </button>
+                  <div class="step flex" hidden="">
+                    <button aria-label="Decrease Virgin Mojito">−</button
+                    ><input
+                      aria-label="Quantity Virgin Mojito"
+                      inputmode="numeric"
+                      max="9999"
+                      min="0"
+                      type="number"
+                    /><button aria-label="Increase Virgin Mojito">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="listing">
+                <h3 class="item-title">Passion Fruit Fizz</h3>
+                <p class="tasting">
+                  Tart passion fruit cut with sparkling water.
+                </p>
+                <div class="buy">
+                  <button
+                    aria-label="Add Passion Fruit Fizz to cart"
+                    class="choice"
+                    data-name="Passion Fruit Fizz"
+                  >
+                    <svg><use href="#cart"></use></svg><span>Add</span>
+                  </button>
+                  <div class="step flex" hidden="">
+                    <button aria-label="Decrease Passion Fruit Fizz">−</button
+                    ><input
+                      aria-label="Quantity Passion Fruit Fizz"
+                      inputmode="numeric"
+                      max="9999"
+                      min="0"
+                      type="number"
+                    /><button aria-label="Increase Passion Fruit Fizz">
+                      +
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article class="listing">
+                <h3 class="item-title">Watermelon Cooler</h3>
+                <p class="tasting">
+                  Fresh watermelon juice with mint and a squeeze of lime.
+                </p>
+                <div class="buy">
+                  <button
+                    aria-label="Add Watermelon Cooler to cart"
+                    class="choice"
+                    data-name="Watermelon Cooler"
+                  >
+                    <svg><use href="#cart"></use></svg><span>Add</span>
+                  </button>
+                  <div class="step flex" hidden="">
+                    <button aria-label="Decrease Watermelon Cooler">−</button
+                    ><input
+                      aria-label="Quantity Watermelon Cooler"
+                      inputmode="numeric"
+                      max="9999"
+                      min="0"
+                      type="number"
+                    /><button aria-label="Increase Watermelon Cooler">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="listing">
+                <h3 class="item-title">Pineapple Ginger Punch</h3>
+                <p class="tasting">
+                  Pineapple juice with a sharp ginger finish.
+                </p>
+                <div class="buy">
+                  <button
+                    aria-label="Add Pineapple Ginger Punch to cart"
+                    class="choice"
+                    data-name="Pineapple Ginger Punch"
+                  >
+                    <svg><use href="#cart"></use></svg><span>Add</span>
+                  </button>
+                  <div class="step flex" hidden="">
+                    <button aria-label="Decrease Pineapple Ginger Punch">
+                      −</button
+                    ><input
+                      aria-label="Quantity Pineapple Ginger Punch"
+                      inputmode="numeric"
+                      max="9999"
+                      min="0"
+                      type="number"
+                    /><button aria-label="Increase Pineapple Ginger Punch">
+                      +
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article class="listing">
+                <h3 class="item-title">Cucumber Lime Soda</h3>
+                <p class="tasting">
+                  Cucumber ribbons, lime and soda. Light on the sugar.
+                </p>
+                <div class="buy">
+                  <button
+                    aria-label="Add Cucumber Lime Soda to cart"
+                    class="choice"
+                    data-name="Cucumber Lime Soda"
+                  >
+                    <svg><use href="#cart"></use></svg><span>Add</span>
+                  </button>
+                  <div class="step flex" hidden="">
+                    <button aria-label="Decrease Cucumber Lime Soda">−</button
+                    ><input
+                      aria-label="Quantity Cucumber Lime Soda"
+                      inputmode="numeric"
+                      max="9999"
+                      min="0"
+                      type="number"
+                    /><button aria-label="Increase Cucumber Lime Soda">
+                      +
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article class="listing">
+                <h3 class="item-title">Mango Iced Tea</h3>
+                <p class="tasting">
+                  Black tea poured over ice with ripe mango.
+                </p>
+                <div class="buy">
+                  <button
+                    aria-label="Add Mango Iced Tea to cart"
+                    class="choice"
+                    data-name="Mango Iced Tea"
+                  >
+                    <svg><use href="#cart"></use></svg><span>Add</span>
+                  </button>
+                  <div class="step flex" hidden="">
+                    <button aria-label="Decrease Mango Iced Tea">−</button
+                    ><input
+                      aria-label="Quantity Mango Iced Tea"
+                      inputmode="numeric"
+                      max="9999"
+                      min="0"
+                      type="number"
+                    /><button aria-label="Increase Mango Iced Tea">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="listing">
+                <h3 class="item-title">Virgin Colada</h3>
+                <p class="tasting">
+                  Creamy coconut and pineapple, blended without rum.
+                </p>
+                <div class="buy">
+                  <button
+                    aria-label="Add Virgin Colada to cart"
+                    class="choice"
+                    data-name="Virgin Colada"
+                  >
+                    <svg><use href="#cart"></use></svg><span>Add</span>
+                  </button>
+                  <div class="step flex" hidden="">
+                    <button aria-label="Decrease Virgin Colada">−</button
+                    ><input
+                      aria-label="Quantity Virgin Colada"
+                      inputmode="numeric"
+                      max="9999"
+                      min="0"
+                      type="number"
+                    /><button aria-label="Increase Virgin Colada">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="listing">
+                <h3 class="item-title">Rosella Lemonade</h3>
+                <p class="tasting">Ruby-red hibiscus tea with fresh lemon.</p>
+                <div class="buy">
+                  <button
+                    aria-label="Add Rosella Lemonade to cart"
+                    class="choice"
+                    data-name="Rosella Lemonade"
+                  >
+                    <svg><use href="#cart"></use></svg><span>Add</span>
+                  </button>
+                  <div class="step flex" hidden="">
+                    <button aria-label="Decrease Rosella Lemonade">−</button
+                    ><input
+                      aria-label="Quantity Rosella Lemonade"
+                      inputmode="numeric"
+                      max="9999"
+                      min="0"
+                      type="number"
+                    /><button aria-label="Increase Rosella Lemonade">+</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+          <section class="collection">
+            <h2>Wine &amp; beer</h2>
+            <span class="request">On request</span>
+            <div class="rows">
+              <article class="listing">
+                <h3 class="item-title">Sparkling Wine</h3>
+                <p class="tasting">
+                  For the toast. Let us know when you plan to give speeches.
+                </p>
+                <div class="buy">
+                  <button
+                    aria-label="Add Sparkling Wine to cart"
+                    class="choice"
+                    data-name="Sparkling Wine"
+                  >
+                    <svg><use href="#cart"></use></svg><span>Add</span>
+                  </button>
+                  <div class="step flex" hidden="">
+                    <button aria-label="Decrease Sparkling Wine">−</button
+                    ><input
+                      aria-label="Quantity Sparkling Wine"
+                      inputmode="numeric"
+                      max="9999"
+                      min="0"
+                      type="number"
+                    /><button aria-label="Increase Sparkling Wine">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="listing">
+                <h3 class="item-title">White Wine</h3>
+                <p class="tasting">A chilled white to serve with dinner.</p>
+                <div class="buy">
+                  <button
+                    aria-label="Add White Wine to cart"
+                    class="choice"
+                    data-name="White Wine"
+                  >
+                    <svg><use href="#cart"></use></svg><span>Add</span>
+                  </button>
+                  <div class="step flex" hidden="">
+                    <button aria-label="Decrease White Wine">−</button
+                    ><input
+                      aria-label="Quantity White Wine"
+                      inputmode="numeric"
+                      max="9999"
+                      min="0"
+                      type="number"
+                    /><button aria-label="Increase White Wine">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="listing">
+                <h3 class="item-title">Rosé</h3>
+                <p class="tasting">A dry, chilled rosé for the first round.</p>
+                <div class="buy">
+                  <button
+                    aria-label="Add Rosé to cart"
+                    class="choice"
+                    data-name="Rosé"
+                  >
+                    <svg><use href="#cart"></use></svg><span>Add</span>
+                  </button>
+                  <div class="step flex" hidden="">
+                    <button aria-label="Decrease Rosé">−</button
+                    ><input
+                      aria-label="Quantity Rosé"
+                      inputmode="numeric"
+                      max="9999"
+                      min="0"
+                      type="number"
+                    /><button aria-label="Increase Rosé">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="listing">
+                <h3 class="item-title">Red Wine</h3>
+                <p class="tasting">
+                  If you have a grape or region in mind, add it to your notes.
+                </p>
+                <div class="buy">
+                  <button
+                    aria-label="Add Red Wine to cart"
+                    class="choice"
+                    data-name="Red Wine"
+                  >
+                    <svg><use href="#cart"></use></svg><span>Add</span>
+                  </button>
+                  <div class="step flex" hidden="">
+                    <button aria-label="Decrease Red Wine">−</button
+                    ><input
+                      aria-label="Quantity Red Wine"
+                      inputmode="numeric"
+                      max="9999"
+                      min="0"
+                      type="number"
+                    /><button aria-label="Increase Red Wine">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="listing">
+                <h3 class="item-title">Lager</h3>
+                <p class="tasting">
+                  A cold, light beer. You can request a favourite brand.
+                </p>
+                <div class="buy">
+                  <button
+                    aria-label="Add Lager to cart"
+                    class="choice"
+                    data-name="Lager"
+                  >
+                    <svg><use href="#cart"></use></svg><span>Add</span>
+                  </button>
+                  <div class="step flex" hidden="">
+                    <button aria-label="Decrease Lager">−</button
+                    ><input
+                      aria-label="Quantity Lager"
+                      inputmode="numeric"
+                      max="9999"
+                      min="0"
+                      type="number"
+                    /><button aria-label="Increase Lager">+</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+          <section class="collection">
+            <h2>Soft drinks</h2>
+            <span class="request">On request</span>
+            <div class="rows">
+              <article class="listing">
+                <h3 class="item-title">Fresh Lime Soda</h3>
+                <p class="tasting">Fresh lime topped with soda water.</p>
+                <div class="buy">
+                  <button
+                    aria-label="Add Fresh Lime Soda to cart"
+                    class="choice"
+                    data-name="Fresh Lime Soda"
+                  >
+                    <svg><use href="#cart"></use></svg><span>Add</span>
+                  </button>
+                  <div class="step flex" hidden="">
+                    <button aria-label="Decrease Fresh Lime Soda">−</button
+                    ><input
+                      aria-label="Quantity Fresh Lime Soda"
+                      inputmode="numeric"
+                      max="9999"
+                      min="0"
+                      type="number"
+                    /><button aria-label="Increase Fresh Lime Soda">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="listing">
+                <h3 class="item-title">Lemon Iced Tea</h3>
+                <p class="tasting">Black tea with lemon, served over ice.</p>
+                <div class="buy">
+                  <button
+                    aria-label="Add Lemon Iced Tea to cart"
+                    class="choice"
+                    data-name="Lemon Iced Tea"
+                  >
+                    <svg><use href="#cart"></use></svg><span>Add</span>
+                  </button>
+                  <div class="step flex" hidden="">
+                    <button aria-label="Decrease Lemon Iced Tea">−</button
+                    ><input
+                      aria-label="Quantity Lemon Iced Tea"
+                      inputmode="numeric"
+                      max="9999"
+                      min="0"
+                      type="number"
+                    /><button aria-label="Increase Lemon Iced Tea">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="listing">
+                <h3 class="item-title">Pineapple Juice</h3>
+                <p class="tasting">Plain pineapple juice, served cold.</p>
+                <div class="buy">
+                  <button
+                    aria-label="Add Pineapple Juice to cart"
+                    class="choice"
+                    data-name="Pineapple Juice"
+                  >
+                    <svg><use href="#cart"></use></svg><span>Add</span>
+                  </button>
+                  <div class="step flex" hidden="">
+                    <button aria-label="Decrease Pineapple Juice">−</button
+                    ><input
+                      aria-label="Quantity Pineapple Juice"
+                      inputmode="numeric"
+                      max="9999"
+                      min="0"
+                      type="number"
+                    /><button aria-label="Increase Pineapple Juice">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="listing">
+                <h3 class="item-title">Sparkling Water</h3>
+                <p class="tasting">
+                  With ice and a slice of lemon if you like.
+                </p>
+                <div class="buy">
+                  <button
+                    aria-label="Add Sparkling Water to cart"
+                    class="choice"
+                    data-name="Sparkling Water"
+                  >
+                    <svg><use href="#cart"></use></svg><span>Add</span>
+                  </button>
+                  <div class="step flex" hidden="">
+                    <button aria-label="Decrease Sparkling Water">−</button
+                    ><input
+                      aria-label="Quantity Sparkling Water"
+                      inputmode="numeric"
+                      max="9999"
+                      min="0"
+                      type="number"
+                    /><button aria-label="Increase Sparkling Water">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="listing">
+                <h3 class="item-title">Still Water</h3>
+                <p class="tasting">For the bar or the dinner table.</p>
+                <div class="buy">
+                  <button
+                    aria-label="Add Still Water to cart"
+                    class="choice"
+                    data-name="Still Water"
+                  >
+                    <svg><use href="#cart"></use></svg><span>Add</span>
+                  </button>
+                  <div class="step flex" hidden="">
+                    <button aria-label="Decrease Still Water">−</button
+                    ><input
+                      aria-label="Quantity Still Water"
+                      inputmode="numeric"
+                      max="9999"
+                      min="0"
+                      type="number"
+                    /><button aria-label="Increase Still Water">+</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+        <button class="clearSearch" hidden="">Show all drinks</button>
         <div class="action">
           <button class="openCart">
             <span>View cart</span> (<span class="qty">0</span>)</button
           ><a class="btn" href="penawaran.html">Request a quote</a>
         </div>
         <aside class="soft">
-          <h2>Prefer a mocktail?</h2>
+          <h2>Something missing?</h2>
           <p>
-            Tell us your favourite fruit or flavour and how many alcohol-free
-            drinks you need.
+            If you have a favourite drink that isn’t here, put it in the notes.
+            We’ll see what we can do.
           </p>
-          <a class="next" href="penawaran.html?menu=mocktail"
-            >Ask about mocktails</a
-          >
+          <a class="next" href="penawaran.html">Ask about another drink</a>
         </aside>
       </section>
     </main>

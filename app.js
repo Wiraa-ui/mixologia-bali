@@ -103,8 +103,7 @@ function draw() {
       i +
       '"></div><h3></h3><div class="flex"><div class="step flex"><button>−</button><input type="number" min="1" max="9999" inputmode="numeric"><button>+</button></div><button class="remove"></button></div>';
     if (i >= 3) {
-      row.querySelector(".thumb").remove();
-      row.classList.add("plainRow");
+      row.querySelector(".thumb").classList.add("pour");
     }
     row.querySelector("h3").textContent = name;
     const field = row.querySelector("input"),
